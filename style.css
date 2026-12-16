@@ -1,7 +1,7 @@
 
-/* =================================
+/* =========================================
    PORTFOLIO CATEGORY INTERACTION
-================================= */
+========================================= */
 
 /* Category list */
 .portfolio-groups {
@@ -56,7 +56,7 @@
     color .3s ease;
 }
 
-/* Arrow indicator */
+/* Plus icon */
 .portfolio-folder-title::after {
   content: "+";
   display: grid;
@@ -86,7 +86,7 @@
   background: rgba(255,255,255,.035);
 }
 
-/* Expanded arrow */
+/* Minus icon when expanded */
 .portfolio-group.is-open .portfolio-folder-title::after {
   content: "−";
   background: rgba(255,255,255,.12);
