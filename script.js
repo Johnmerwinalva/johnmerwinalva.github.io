@@ -51,6 +51,61 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================
+     PORTFOLIO CATEGORY EXPANSION
+  ========================= */
+
+  const portfolioGroups = document.querySelectorAll(".portfolio-group");
+
+  function closeAllGroups() {
+    portfolioGroups.forEach((group) => {
+      const heading = group.querySelector(".portfolio-folder-title");
+
+      group.classList.remove("is-open");
+
+      if (heading) {
+        heading.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  portfolioGroups.forEach((group, index) => {
+    const heading = group.querySelector(".portfolio-folder-title");
+
+    if (!heading) return;
+
+    heading.setAttribute("role", "button");
+    heading.setAttribute("tabindex", "0");
+    heading.setAttribute("aria-expanded", "false");
+
+    const grid = group.querySelector(".portfolio-image-grid");
+
+    if (grid) {
+      grid.id = `portfolio-gallery-${index + 1}`;
+      heading.setAttribute("aria-controls", grid.id);
+    }
+
+    function toggleGroup() {
+      const wasOpen = group.classList.contains("is-open");
+
+      closeAllGroups();
+
+      if (!wasOpen) {
+        group.classList.add("is-open");
+        heading.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    heading.addEventListener("click", toggleGroup);
+
+    heading.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleGroup();
+      }
+    });
+  });
+
+  /* =========================
      PORTFOLIO LIGHTBOX
   ========================= */
 
@@ -62,8 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeButton = document.querySelector(".lightbox-close");
   const prevButton = document.querySelector(".lightbox-prev");
   const nextButton = document.querySelector(".lightbox-next");
-
-  const portfolioGroups = document.querySelectorAll(".portfolio-group");
 
   let currentImages = [];
   let currentIndex = 0;
@@ -168,15 +221,11 @@ document.addEventListener("DOMContentLoaded", () => {
   nextButton?.addEventListener("click", showNext);
   prevButton?.addEventListener("click", showPrevious);
 
-  /* Close when clicking the dark background */
-
   lightbox?.addEventListener("click", (event) => {
     if (event.target === lightbox) {
       closeLightbox();
     }
   });
-
-  /* Keyboard controls */
 
   document.addEventListener("keydown", (event) => {
     if (!lightbox?.classList.contains("open")) return;
@@ -194,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* Touch swipe controls */
+  /* TOUCH SWIPE */
 
   let touchStartX = 0;
   let touchEndX = 0;
