@@ -1,19 +1,14 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* =========================
-     FOOTER YEAR
-  ========================= */
 
+  /* FOOTER YEAR */
   const yearElement = document.getElementById("year");
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  /* =========================
-     MOBILE NAVIGATION
-  ========================= */
-
+  /* MOBILE NAVIGATION */
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
   const navItems = document.querySelectorAll(".nav-links a");
@@ -50,10 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* =========================
-     PORTFOLIO CATEGORY EXPANSION
-  ========================= */
-
+  /* PORTFOLIO CATEGORY EXPANSION */
   const portfolioGroups = document.querySelectorAll(".portfolio-group");
 
   function closeAllGroups() {
@@ -73,11 +65,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!heading) return;
 
+    const grid = group.querySelector(".portfolio-image-grid");
+
     heading.setAttribute("role", "button");
     heading.setAttribute("tabindex", "0");
     heading.setAttribute("aria-expanded", "false");
-
-    const grid = group.querySelector(".portfolio-image-grid");
 
     if (grid) {
       grid.id = `portfolio-gallery-${index + 1}`;
@@ -105,10 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* =========================
-     PORTFOLIO LIGHTBOX
-  ========================= */
-
+  /* PORTFOLIO LIGHTBOX */
   const lightbox = document.querySelector(".lightbox");
   const lightboxImage = lightbox?.querySelector("img");
   const lightboxTitle = lightbox?.querySelector(".lightbox-title");
@@ -221,12 +210,14 @@ document.addEventListener("DOMContentLoaded", () => {
   nextButton?.addEventListener("click", showNext);
   prevButton?.addEventListener("click", showPrevious);
 
+  /* CLOSE ON BACKGROUND CLICK */
   lightbox?.addEventListener("click", (event) => {
     if (event.target === lightbox) {
       closeLightbox();
     }
   });
 
+  /* KEYBOARD CONTROLS */
   document.addEventListener("keydown", (event) => {
     if (!lightbox?.classList.contains("open")) return;
 
@@ -244,7 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* TOUCH SWIPE */
-
   let touchStartX = 0;
   let touchEndX = 0;
 
@@ -266,13 +256,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, { passive: true });
 
-  /* =========================
-     ACTIVE NAVIGATION
-  ========================= */
-
-  const sections = document.querySelectorAll(
-    "main section[id]"
-  );
+  /* ACTIVE NAVIGATION */
+  const sections = document.querySelectorAll("main section[id]");
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -301,10 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* =========================
-     IMAGE ERROR CHECK
-  ========================= */
-
+  /* IMAGE ERROR CHECK */
   document.querySelectorAll(".portfolio-image img").forEach((image) => {
     image.addEventListener("error", () => {
       console.warn("Portfolio image not found:", image.src);
