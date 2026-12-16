@@ -1,11 +1,22 @@
 
-/* JOHN MERWIN ALVA — PORTFOLIO */
 document.addEventListener("DOMContentLoaded", () => {
-  "use strict";
+  /* =========================
+     FOOTER YEAR
+  ========================= */
 
-  // MOBILE NAVIGATION
+  const yearElement = document.getElementById("year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+  /* =========================
+     MOBILE NAVIGATION
+  ========================= */
+
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
+  const navItems = document.querySelectorAll(".nav-links a");
 
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
@@ -18,104 +29,108 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    navLinks.querySelectorAll("a").forEach((link) => {
+    navItems.forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation");
       });
     });
+
+    document.addEventListener("click", (event) => {
+      if (
+        navLinks.classList.contains("open") &&
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }
+    });
   }
 
-  // AUTOMATIC FOOTER YEAR
-  const yearElement = document.querySelector("#year");
+  /* =========================
+     PORTFOLIO LIGHTBOX
+  ========================= */
 
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-  // PORTFOLIO IMAGE GROUPS
-  const portfolioGroups = Array.from(
-    document.querySelectorAll(".portfolio-group")
-  );
-
-  const galleryGroups = portfolioGroups
-    .map((group) => ({
-      element: group,
-      images: Array.from(
-        group.querySelectorAll(".portfolio-image")
-      )
-    }))
-    .filter((group) => group.images.length > 0);
-
-  // LIGHTBOX ELEMENTS
   const lightbox = document.querySelector(".lightbox");
   const lightboxImage = lightbox?.querySelector("img");
-  const closeButton = lightbox?.querySelector(".lightbox-close");
-  const prevButton = lightbox?.querySelector(".lightbox-prev");
-  const nextButton = lightbox?.querySelector(".lightbox-next");
   const lightboxTitle = lightbox?.querySelector(".lightbox-title");
   const lightboxCounter = lightbox?.querySelector(".lightbox-counter");
 
-  let currentGroupIndex = 0;
-  let currentImageIndex = 0;
+  const closeButton = document.querySelector(".lightbox-close");
+  const prevButton = document.querySelector(".lightbox-prev");
+  const nextButton = document.querySelector(".lightbox-next");
 
-  // GET IMAGE SOURCE
-  function getImageSource(button) {
-    const image = button.querySelector("img");
+  const portfolioGroups = document.querySelectorAll(".portfolio-group");
 
-    return image?.currentSrc || image?.src || "";
+  let currentImages = [];
+  let currentIndex = 0;
+  let lastFocusedElement = null;
+
+  function getGroupImages(button) {
+    const group = button.closest(".portfolio-group");
+
+    if (!group) return [];
+
+    return Array.from(
+      group.querySelectorAll(".portfolio-image")
+    ).map((item) => {
+      const image = item.querySelector("img");
+
+      return {
+        src: image?.currentSrc || image?.src,
+        alt: image?.alt || "",
+        title: item.dataset.title || "PORTFOLIO"
+      };
+    }).filter((item) => item.src);
   }
 
-  // GET CATEGORY NAME
-  function getGroupTitle(group) {
-    const heading = group.element.querySelector(
-      ".portfolio-folder-title"
-    );
+  function showImage(index) {
+    if (!currentImages.length || !lightboxImage) return;
 
-    return heading?.textContent.trim() || "Portfolio";
-  }
+    currentIndex =
+      (index + currentImages.length) % currentImages.length;
 
-  // DISPLAY CURRENT IMAGE
-  function showImage() {
-    const group = galleryGroups[currentGroupIndex];
+    const selectedImage = currentImages[currentIndex];
 
-    if (!group || !lightbox || !lightboxImage) return;
-
-    const button = group.images[currentImageIndex];
-    const source = getImageSource(button);
-
-    if (!source) return;
-
-    const image = button.querySelector("img");
-
-    lightboxImage.src = source;
-    lightboxImage.alt = image?.alt || "Portfolio image";
+    lightboxImage.src = selectedImage.src;
+    lightboxImage.alt = selectedImage.alt;
 
     if (lightboxTitle) {
-      lightboxTitle.textContent = getGroupTitle(group);
+      lightboxTitle.textContent = selectedImage.title;
     }
 
     if (lightboxCounter) {
       lightboxCounter.textContent =
-        `${currentImageIndex + 1} / ${group.images.length}`;
+        `${currentIndex + 1} / ${currentImages.length}`;
     }
+  }
+
+  function openLightbox(button) {
+    if (!lightbox) return;
+
+    currentImages = getGroupImages(button);
+
+    const clickedIndex = Number(button.dataset.index);
+
+    currentIndex = Number.isInteger(clickedIndex)
+      ? clickedIndex
+      : 0;
+
+    lastFocusedElement = button;
+
+    showImage(currentIndex);
 
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
 
     document.body.classList.add("lightbox-open");
+
+    closeButton?.focus();
   }
 
-  // OPEN LIGHTBOX
-  function openLightbox(groupIndex, imageIndex) {
-    currentGroupIndex = groupIndex;
-    currentImageIndex = imageIndex;
-
-    showImage();
-  }
-
-  // CLOSE LIGHTBOX
   function closeLightbox() {
     if (!lightbox) return;
 
@@ -127,55 +142,42 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lightboxImage) {
       lightboxImage.src = "";
     }
+
+    lastFocusedElement?.focus();
   }
 
-  // PREVIOUS IMAGE
-  function showPrevious() {
-    const group = galleryGroups[currentGroupIndex];
-
-    if (!group) return;
-
-    currentImageIndex =
-      (currentImageIndex - 1 + group.images.length) %
-      group.images.length;
-
-    showImage();
-  }
-
-  // NEXT IMAGE
   function showNext() {
-    const group = galleryGroups[currentGroupIndex];
-
-    if (!group) return;
-
-    currentImageIndex =
-      (currentImageIndex + 1) % group.images.length;
-
-    showImage();
+    showImage(currentIndex + 1);
   }
 
-  // CLICK PORTFOLIO THUMBNAIL
-  galleryGroups.forEach((group, groupIndex) => {
-    group.images.forEach((button, imageIndex) => {
+  function showPrevious() {
+    showImage(currentIndex - 1);
+  }
+
+  portfolioGroups.forEach((group) => {
+    const thumbnails = group.querySelectorAll(".portfolio-image");
+
+    thumbnails.forEach((button) => {
       button.addEventListener("click", () => {
-        openLightbox(groupIndex, imageIndex);
+        openLightbox(button);
       });
     });
   });
 
-  // LIGHTBOX BUTTON CONTROLS
   closeButton?.addEventListener("click", closeLightbox);
-  prevButton?.addEventListener("click", showPrevious);
   nextButton?.addEventListener("click", showNext);
+  prevButton?.addEventListener("click", showPrevious);
 
-  // CLOSE WHEN CLICKING OUTSIDE THE IMAGE
+  /* Close when clicking the dark background */
+
   lightbox?.addEventListener("click", (event) => {
     if (event.target === lightbox) {
       closeLightbox();
     }
   });
 
-  // KEYBOARD CONTROLS
+  /* Keyboard controls */
+
   document.addEventListener("keydown", (event) => {
     if (!lightbox?.classList.contains("open")) return;
 
@@ -183,46 +185,45 @@ document.addEventListener("DOMContentLoaded", () => {
       closeLightbox();
     }
 
-    if (event.key === "ArrowLeft") {
-      showPrevious();
-    }
-
     if (event.key === "ArrowRight") {
       showNext();
     }
+
+    if (event.key === "ArrowLeft") {
+      showPrevious();
+    }
   });
 
-  // MOBILE SWIPE CONTROLS
+  /* Touch swipe controls */
+
   let touchStartX = 0;
+  let touchEndX = 0;
 
-  lightbox?.addEventListener(
-    "touchstart",
-    (event) => {
-      touchStartX = event.changedTouches[0].screenX;
-    },
-    { passive: true }
+  lightbox?.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox?.addEventListener("touchend", (event) => {
+    touchEndX = event.changedTouches[0].screenX;
+
+    const swipeDistance = touchEndX - touchStartX;
+
+    if (Math.abs(swipeDistance) < 50) return;
+
+    if (swipeDistance < 0) {
+      showNext();
+    } else {
+      showPrevious();
+    }
+  }, { passive: true });
+
+  /* =========================
+     ACTIVE NAVIGATION
+  ========================= */
+
+  const sections = document.querySelectorAll(
+    "main section[id]"
   );
-
-  lightbox?.addEventListener(
-    "touchend",
-    (event) => {
-      const touchEndX = event.changedTouches[0].screenX;
-      const swipeDistance = touchEndX - touchStartX;
-
-      if (Math.abs(swipeDistance) < 50) return;
-
-      if (swipeDistance > 0) {
-        showPrevious();
-      } else {
-        showNext();
-      }
-    },
-    { passive: true }
-  );
-
-  // ACTIVE NAVIGATION LINK
-  const sections = document.querySelectorAll("main section[id]");
-  const navigationLinks = document.querySelectorAll(".nav-links a");
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -230,16 +231,19 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
 
-          navigationLinks.forEach((link) => {
+          const activeId = entry.target.id;
+
+          navItems.forEach((link) => {
             const isActive =
-              link.getAttribute("href") === `#${entry.target.id}`;
+              link.getAttribute("href") === `#${activeId}`;
 
             link.classList.toggle("active", isActive);
           });
         });
       },
       {
-        rootMargin: "-35% 0px -55% 0px"
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0
       }
     );
 
@@ -248,10 +252,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // REPORT MISSING PORTFOLIO IMAGES
+  /* =========================
+     IMAGE ERROR CHECK
+  ========================= */
+
   document.querySelectorAll(".portfolio-image img").forEach((image) => {
     image.addEventListener("error", () => {
-      console.error("Portfolio image not found:", image.src);
+      console.warn("Portfolio image not found:", image.src);
     });
   });
+
 });
