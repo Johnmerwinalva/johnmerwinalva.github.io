@@ -1263,3 +1263,47 @@ button {
   opacity: 1;
 }
 .portfolio-back-button span { font-size: 27px; line-height: 1; }
+
+/* FINAL ICON ALIGNMENT FIX — center glyphs inside their circular controls */
+.portfolio-cover-action span,
+.portfolio-back-button:not([hidden]),
+.lightbox-close,
+.lightbox-arrow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box;
+  padding: 0 !important;
+  text-align: center;
+  line-height: 1 !important;
+  flex-shrink: 0;
+}
+.portfolio-cover-action span {
+  position: relative;
+  font-family: Arial, sans-serif;
+  font-size: 22px !important;
+  font-weight: 300;
+  transform: none !important;
+}
+.portfolio-back-button:not([hidden]) span {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: Arial, sans-serif;
+  font-size: 25px !important;
+  line-height: 1 !important;
+  transform: translateY(-1px);
+}
+.lightbox-close {
+  font-family: Arial, sans-serif;
+  font-size: 27px !important;
+  font-weight: 400;
+  line-height: 1 !important;
+}
+.lightbox-arrow {
+  font-family: Arial, sans-serif;
+  font-size: 32px !important;
+  font-weight: 400;
+  line-height: 1 !important;
+  transform: translateY(-50%);
+}
