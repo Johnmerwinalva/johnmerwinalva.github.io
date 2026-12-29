@@ -1307,3 +1307,69 @@ button {
   line-height: 1 !important;
   transform: translateY(-50%);
 }
+
+/* ICONS ONLY — remove circular outlines/backgrounds as requested */
+.portfolio-cover-action span {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+}
+.portfolio-back-button:not([hidden]) {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 0 !important;
+}
+.portfolio-back-button:not([hidden]):hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  opacity: .75;
+}
+.lightbox-close,
+.lightbox-arrow {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.lightbox-close:hover,
+.lightbox-arrow:hover {
+  background: transparent !important;
+  opacity: .7;
+}
+
+/* REVISION: remove JANO branding, center desktop navigation */
+.site-header { justify-content: center !important; }
+.nav-links { margin-inline: auto; justify-content: center; width: 100%; }
+.brand { display: none !important; }
+
+/* Portfolio wordmark appears in Projects section, not the initial Home screen */
+.portfolio-section-mark {
+  width: clamp(220px, 36vw, 430px);
+  max-width: 80%;
+  margin: 0 auto 28px;
+  filter: drop-shadow(0 16px 40px rgba(255,255,255,.045));
+}
+.portfolio-section-mark img { display: block; width: 100%; height: auto; }
+.projects-heading.portfolio-view-heading {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.portfolio-view-title { margin-top: 0; }
+@media (max-width: 640px) {
+  .site-header { justify-content: center !important; }
+  .nav-links { width: auto; margin: 0; align-items: center !important; }
+  .menu-toggle { position: absolute; right: 18px; }
+  .portfolio-section-mark { width: clamp(190px, 60vw, 280px); margin-bottom: 20px; }
+}
