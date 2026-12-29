@@ -1373,3 +1373,23 @@ button {
   .menu-toggle { position: absolute; right: 18px; }
   .portfolio-section-mark { width: clamp(190px, 60vw, 280px); margin-bottom: 20px; }
 }
+
+/* Hide the navigation on the opening Home screen; reveal after scrolling */
+.site-header {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  transform: translateY(-110%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .45s ease, opacity .35s ease, visibility .35s;
+}
+body.nav-visible .site-header {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}

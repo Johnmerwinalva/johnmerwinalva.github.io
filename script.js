@@ -1,6 +1,14 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+
+  /* SHOW NAVIGATION ONLY AFTER LEAVING THE HOME HERO */
+  const updateScrollNavigation = () => {
+    document.body.classList.toggle("nav-visible", window.scrollY > 70);
+  };
+  updateScrollNavigation();
+  window.addEventListener("scroll", updateScrollNavigation, { passive: true });
+
   /* FOOTER YEAR */
   const yearElement = document.getElementById("year");
 
